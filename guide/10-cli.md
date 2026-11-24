@@ -51,6 +51,25 @@ GUI で API キーを設定していない場合は、先に設定します(入�
 
 保存した画像のパスが 1 行に 1 つ表示されます。
 
+`--precise-type`・`--precise-strength` などは、指定したすべての参照画像に同じ値が使われます。
+画像ごとに種類を変えるとき(キャラクターと衣装を同時に使うときなど)は、設定ファイルを使います。
+
+```toml
+# job.toml
+model = "v5"
+prompt = "1girl"
+
+[[precise_references]]
+image = "キャラ.png"
+type = "character"
+outfit = false
+
+[[precise_references]]
+image = "服.png"
+type = "costume"
+strength = 2.0
+```
+
 ### V5 の生成モード(節約)
 
 V5 Full では `--effort medium` で「節約」(14 ステップの高速モデル)になります(`high` が通常)。
@@ -89,9 +108,10 @@ V5 Full では `--effort medium` で「節約」(14 ステップの高速モデ�
 # Infill(マスクは白が描き直す範囲、黒がそのまま残す範囲。透過 PNG なら不透明な部分)
 .\NovelAILocalGUI-cli.exe gen -p "1girl, red dress" --image .\元画像.png --mask .\マスク.png
 
-# Vibe Transfer(繰り返し指定で複数枚)/ Precise Reference(V4.5 のみ)
+# Vibe Transfer(繰り返し指定で複数枚)/ Precise Reference(V4.5 / V5)
 .\NovelAILocalGUI-cli.exe gen -p "1girl" --vibe .\vibe1.png --vibe .\vibe2.png --vibe-strength 0.5
 .\NovelAILocalGUI-cli.exe gen -p "1girl" --precise .\キャラ.png --precise-type character
+.\NovelAILocalGUI-cli.exe gen -m v5 -p "1girl" --precise .\服.png --precise-type costume --precise-strength 2
 ```
 
 ### キャラ名置換(バッチ)
@@ -142,7 +162,7 @@ information_extracted = 1.0
 書ける項目は、`model` `effort`(`high` / `medium`) `prompt` `negative_prompt` `width` `height` `steps` `scale` `cfg_rescale` `sampler` `noise_schedule`
 `skip_cfg_diversity`(スケール多様性) `seed` `count` `boost` `ai_position` `image` `mask` `strength` `noise`、
 一覧の `characters`(`prompt` `negative_prompt` `position`)・`vibes`(`image` `strength` `information_extracted`)・
-`precise_references`(`image` `type` `strength` `fidelity`)、V3 の `controlnet`(`image` `type` `strength`)です。
+`precise_references`(`image` `type` `strength` `fidelity` `outfit`。`type` は `character` / `style` / `costume`(V5) / `character&style`)、V3 の `controlnet`(`image` `type` `strength`)です。
 知らない項目(書き間違い)があるとエラーになります。
 
 画像の設定を、そのまま設定ファイルにすることもできます。

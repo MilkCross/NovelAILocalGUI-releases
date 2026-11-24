@@ -1,6 +1,6 @@
 {
-  "version": "v0.15.1",
-  "released": "2026-11-13",
-  "notes": "キャラクタープロンプトの行を並び替えられるようになり、キャラクターを一時的にOFFにする機能と、入力欄を広げる機能を追加しました。",
+  "version": "v0.16.0",
+  "released": "2026-11-25",
+  "notes": "NovelAI Diffusion V5 の精密参照(衣装参照を含む)に対応しました。V5「節約」の消費 Anlas の見積りも、NovelAI の変更に合わせて直しました。",
   "url": "https://zero0milk.booth.pm/items/8889836"
 }

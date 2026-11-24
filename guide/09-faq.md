@@ -23,7 +23,7 @@
 見積りは NovelAI 公式サイトと同じ計算方法に合わせていますが、目安です。Opus の V5 生成の残量や、NovelAI 側の変更によって異なる場合があります。
 
 **Q. Precise Reference や Vibe Transfer が選べません。**
-使える方式はモデルによって違います。Precise Reference は V4.5、Vibe Transfer は V3 / V4 / V4.5 で使えます([参照画像](04-reference-img2img.md)を参照)。
+使える方式はモデルによって違います。Precise Reference は V4.5 / V5、Vibe Transfer は V3 / V4 / V4.5 で使えます([参照画像](04-reference-img2img.md)を参照)。
 
 **Q. 同じシードで生成し直したいのに、シードが入力できません。**
 「ランダム固定」がオンになっています。オフにしてください。
