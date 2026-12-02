@@ -1,6 +1,6 @@
 {
-  "version": "v0.16.0",
-  "released": "2026-11-25",
-  "notes": "NovelAI Diffusion V5 の精密参照(衣装参照を含む)に対応しました。V5「節約」の消費 Anlas の見積りも、NovelAI の変更に合わせて直しました。",
+  "version": "v0.17.2",
+  "released": "2026-12-02",
+  "notes": "テキスト情報が消えた画像からの設定復元と、可逆 WebP での保存に対応しました。キャラクター無しの生成を、公式サイトと同じ送り方に修正しました(生成結果が変わります)。",
   "url": "https://zero0milk.booth.pm/items/8889836"
 }
